@@ -1,29 +1,29 @@
-"""One short excuse for sleeping through an alarm."""
+"""Half-asleep testimony about an alarm that became a fire drill."""
 
 import os
+import sys
 
-LINE = (
+EXCUSE = (
     "I heard it, worked it into a dream about a fire drill, "
     "and evacuated straight back into sleep."
 )
-MAX_CHARS = 140
+MAXIMUM = 140
 
 
-def checked_line():
-    """Return the entry line after checking the gate's rules locally."""
-    line = " ".join(LINE.split())
-    if not 1 <= len(line) <= MAX_CHARS:
-        raise ValueError("the entry must fit the character cap")
-    return line
+def testimony():
+    """The excuse, verified short enough to mutter before coffee."""
+    words = EXCUSE.split()
+    assert len(words) >= 10, "too thin an excuse to stand up"
+    assert len(EXCUSE) <= MAXIMUM
+    return " ".join(words)
 
 
-def main():
-    line = checked_line()
+def record_testimony():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(line)
-    print(line)
+    with open("/output/entry.txt", "w", encoding="utf-8") as sink:
+        sink.write(testimony())
+    sys.stdout.write(testimony() + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    record_testimony()
